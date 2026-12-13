@@ -17,7 +17,7 @@
 
 # -- Project information -----------------------------------------------------
 
-project = "nexb-skeleton"
+project = "AboutCode"
 copyright = "nexB Inc., AboutCode and others."
 author = "AboutCode.org authors and contributors"
 
@@ -81,7 +81,7 @@ html_context = {
     "display_github": True,
     "github_user": "aboutcode-org",
     "github_repo": "aboutcode",
-    "github_version": "master",  # branch
+    "github_version": "main",  # branch
     "conf_py_path": "/docs/source/",  # path in the checkout to the docs root
 }
 
