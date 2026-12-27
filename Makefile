@@ -16,7 +16,7 @@ check:
 
 clean:
 	@echo "-> Clean the Python env"
-	rm -rf .venv/ .*cache/ *.egg-info/ build/ dist/
+	rm -rf ${VENV_LOCATION}/ .*cache/ *.egg-info/ build/ dist/
 	find . -type f -name '*.py[co]' -delete -o -type d -name __pycache__ -delete
 
 .PHONY: conf docs clean
