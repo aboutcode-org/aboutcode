@@ -43,9 +43,9 @@ you can install the dependencies in a virtualenv::
 
 .. note::
 
-    In case of windows, run ``configure --dev``.
+    In case of windows, run ``configure.bat --docs``.
 
-This will install and configure all requirements foer development including for docs development.
+This will install and configure all requirements for development including for docs development.
 
 - Sphinx
 - sphinx_rtd_theme (the format theme used by ReadTheDocs)
@@ -62,7 +62,7 @@ Now you can build the HTML documents locally::
 Assuming that your Sphinx installation was successful, Sphinx should build
 a local instance of the documentation .html files::
 
-    open docs/_build/index.html
+    open docs/build/index.html
 
 
     In case this command did not work, for example on Ubuntu 18.04 you may
@@ -70,10 +70,10 @@ a local instance of the documentation .html files::
     console”, try:
 
     source venv/bin/activate
-    make doc8
-    make docs-check
+    make check
+    make docs
 
-        see build/html/index.html
+        see docs/build/index.html
 
 You now have a local build of the AboutCode documents.
 
@@ -87,7 +87,7 @@ Ensure that you have the latest files::
     git pull
     git status
 
-Before commiting changes run Continious Integration Scripts locally to run
+Before commiting changes run Continuous Integration Scripts locally to run
 tests. Refer :ref:`doc_ci` for instructions on the same.
 
 Follow standard git procedures to upload your new and modified files. The
@@ -114,18 +114,18 @@ Merging, Rebasing etc.
 Continuous Integration
 ----------------------
 
-The documentations are checked on every new commit through Travis-CI, so
-that common errors are avoided and documentation standards are enforced.
-Travis-CI presently checks for these 3 aspects of the documentation :
+The documentation is checked on every push and pull request through GitHub
+Actions (``.github/workflows/docs-ci.yml``), so that common errors are
+avoided and documentation standards are enforced. GitHub Actions checks
+these 2 aspects of the documentation:
 
-1. Successful Builds (By using ``sphinx-build``)
-2. No Broken Links   (By Using ``linkcheck``)
-3. Linting Errors    (By Using ``doc8``)
+1. Successful Builds (by using ``sphinx-build`` via ``make docs``)
+2. Linting Errors    (by using ``doc8`` via ``make check``)
 
-You myst run these scripts locally before creating a pull request::
+You must run these commands locally before creating a pull request::
 
-    make doc8
-    make check-docs
+    make check
+    make docs
 
 
 .. _doc_style_docs8:
@@ -138,7 +138,7 @@ How To Run Style Tests
 
 In the project root, run the following commands::
 
-    make doc8
+    make check
 
 A sample output is::
 
@@ -197,7 +197,7 @@ ScanCode toolkit documentation uses `Intersphinx
 to link to other Sphinx Documentations, to maintain links to other
 Aboutcode Projects.
 
-To link sections in the same documentation, standart reST labels are used.
+To link sections in the same documentation, standard reST labels are used.
 Refer `Cross-Referencing
 <http://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html#ref-role>`_
 for more information.
@@ -214,7 +214,7 @@ For example::
     It refers to the section itself, see :ref:`my-reference-label`.
 
 Now, using Intersphinx, you can create these labels in one Sphinx
-Documentation and then referance these labels from another Sphinx
+Documentation and then reference these labels from another Sphinx
 Documentation, hosted in different locations.
 
 You just have to add the following in the ``conf.py`` file for your Sphinx
@@ -258,8 +258,8 @@ For more information, refer this tutorial named `Using Intersphinx
 
 .. _doc_style_conv:
 
-Style Conventions for the Documentaion
---------------------------------------
+Style Conventions for the Documentation
+---------------------------------------
 
 1. Headings
 
